@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Akisha Joy Alcaraz | Web Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0a0c;
+      background-image: radial-gradient(circle at 30% 10%, rgba(255, 0, 127, 0.08) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 105, 180, 0.06) 0%, transparent 50%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f0eef4;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      margin: 0;
+    }
+
+    .glass-panel {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(18, 15, 20, 0.65);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 0, 127, 0.25);
+      border-radius: 3.5rem;
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 0, 127, 0.15), 0 0 35px rgba(255, 0, 127, 0.25);
+      padding: 3rem 2.8rem;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+
+    .hero-content {
+      flex: 1 1 500px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 0, 127, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 0, 127, 0.45);
+      color: #ffc2d9;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      margin-bottom: 1.8rem;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+    }
+
+    .headline {
+      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(to right, #ffffff, #ffe6f0, #ffb3d9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 12px rgba(255, 0, 127, 0.5));
+      letter-spacing: -0.02em;
+    }
+
+    .subheadline {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #cfc5d3;
+      max-width: 550px;
+      margin-bottom: 2.5rem;
+      border-left: 3px solid #ff007f;
+      padding-left: 1.3rem;
+      background: linear-gradient(90deg, rgba(255,0,127,0.08) 0%, transparent 80%);
+      line-height: 1.6;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: #ff007f;
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #0b0a0c;
+      background: linear-gradient(135deg, #ff007f, #ff3388);
+      box-shadow: 0 10px 25px -5px rgba(255, 0, 127, 0.7), 0 0 20px #ff007f80;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 35px -5px #ff007fcc, 0 0 35px #ff007f;
+      background: linear-gradient(135deg, #ff1a8c, #ff4d94);
+    }
+
+    .btn-outline {
+      background: transparent;
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 0, 127, 0.6);
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #ffe5f0;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(255, 0, 127, 0.05);
+      box-shadow: 0 0 12px rgba(255, 0, 127, 0.2);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 0, 127, 0.15);
+      border-color: #ff3388;
+      box-shadow: 0 0 25px #ff007faa;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Profile photo + floating icons */
+    .hero-visual {
+      flex: 0 0 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .profile-photo-wrapper {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(20, 15, 25, 0.6);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 0, 127, 0.5);
+      box-shadow: 0 0 40px rgba(255, 0, 127, 0.4), 0 15px 30px rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .profile-photo-wrapper:hover {
+      border-color: #ff3388;
+      box-shadow: 0 0 55px rgba(255, 0, 127, 0.7);
+      transform: scale(1.03);
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .profile-placeholder {
+      font-size: 3.5rem;
+      filter: drop-shadow(0 0 12px #ff007f);
+      color: #ffb3d9;
+      font-weight: 600;
+    }
+
+    .floating-icons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      background: rgba(20, 15, 25, 0.5);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 3rem;
+      padding: 1rem 1.5rem;
+      border: 1px solid rgba(255, 0, 127, 0.3);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 30px #ff007f33;
+    }
+
+    .icon-badge {
+      background: rgba(10, 8, 12, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid #ff338873;
+      border-radius: 18px;
+      padding: 0.6rem;
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .icon-badge svg {
+      filter: drop-shadow(0 0 8px rgba(255, 0, 127, 0.5));
+    }
+
+    .icon-badge:hover {
+      transform: translateY(-6px) scale(1.08);
+      border-color: #ff007f;
+      box-shadow: 0 0 30px #ff007f;
+    }
+
+    /* ---------- TECH STACK ---------- */
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #ffb3d9;
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 0, 127, 0.3);
+      padding-bottom: 0.6rem;
+    }
+
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem 1.2rem;
+      align-items: center;
+    }
+
+    .tech-badge {
+      background: rgba(255, 0, 127, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 0, 127, 0.5);
+      padding: 0.65rem 1.5rem;
+      border-radius: 3rem;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #ffe5f2;
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.25);
+      transition: 0.25s ease;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .tech-badge:hover {
+      background: rgba(255, 0, 127, 0.2);
+      border-color: #ff1a8c;
+      box-shadow: 0 0 30px #ff007f;
+      transform: translateY(-3px);
+      color: white;
+    }
+
+    /* Projects */
+    .projects-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      flex: 1 1 250px;
+      background: rgba(20, 15, 25, 0.5);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 0, 127, 0.35);
+      border-radius: 2rem;
+      padding: 1.5rem 1.3rem;
+      transition: all 0.25s;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      border-color: #ff3388;
+      box-shadow: 0 0 35px #ff007f55;
+      transform: translateY(-5px);
+    }
+
+    .project-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff0f5;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: #bbaabb;
+      margin-bottom: 1.2rem;
+      flex-grow: 1;
+      line-height: 1.5;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .project-links a {
+      color: #ff99cc;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(255, 0, 127, 0.4);
+      border-radius: 2rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .project-links a:hover {
+      background: rgba(255, 0, 127, 0.2);
+      border-color: #ff007f;
+      color: white;
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+    }
+
+    /* Footer bar */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 0.5rem;
+    }
+
+    .footer-info {
+      display: flex;
+      gap: 1.5rem;
+      color: #cfb3c9;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-info span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .code-snippet-badge {
+      background: rgba(255,0,127,0.1);
+      border-radius: 2rem;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid #ff33884d;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .code-snippet-badge:hover {
+      background: rgba(255,0,127,0.2);
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+    }
+
+    .code-snippet-badge span {
+      color: #ffb3d9;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 650px) {
+      .glass-panel {
+        padding: 2rem 1.5rem;
+      }
+      .hero-visual {
+        flex: 0 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-panel">
+    <!-- HERO SECTION -->
+    <div class="hero">
+      <div class="hero-content">
+        <div class="badge">✦ Web Designer</div>
+        <h1 class="headline">Crafting Digital<br>Experiences.</h1>
+        <p class="subheadline">
+          Passionate about building clean, user‑centric designs that scale seamlessly across devices. With a strong foundation in HTML, CSS, and JavaScript, I transform ideas into polished, responsive interfaces.
+        </p>
+        <div class="cta-group">
+          <button class="btn-primary" id="projectsBtn">View My Projects</button>
+          <button class="btn-outline" id="cvBtn">Download CV</button>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <!-- Profile Photo -->
+        <div class="profile-photo-wrapper" id="profileContainer">
+          <img 
+            src="aki.jpg"
+            alt="Akisha Joy Alcaraz"
+            class="profile-photo"
+            id="profilePhoto"
+            onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';"
+          >
+          <div class="profile-placeholder" id="profileFallback" style="display: none;">AJ</div>
+        </div>
+        
+        <!-- Floating HTML, CSS, JS Icons -->
+        <div class="floating-icons">
+          <!-- HTML5 Icon -->
+          <div class="icon-badge" title="HTML5">
+           <div><span>🔴</span></div>
+          </div>
+          
+          <!-- CSS3 Icon -->
+          <div class="icon-badge" title="CSS3">
+            <div><span>🔵</span></div>
+          </div>
+          
+          <!-- JavaScript Icon -->
+          <div class="icon-badge" title="JavaScript">
+            <div><span>🟡</span></div> 
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECH STACK (Toolkit) -->
+    <div>
+      <div class="section-title">
+        <span>🛠️</span> Toolkit
+      </div>
+      <div class="tech-grid" id="techStackContainer">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <!-- FEATURED PROJECTS -->
+    <div>
+      <div class="section-title">
+        <span>📁</span> Featured Projects
+      </div>
+      <div class="projects-row" id="projectsContainer">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <!-- Footer Info -->
+    <div class="footer-bar">
+      <div class="footer-info">
+        <span>🎓 B.S. Information Technology</span>
+        <span>💖 EduKariton · Community</span>
+      </div>
+      <div class="code-snippet-badge" id="codeSnippetBtn">
+        <span>&lt; View Code /&gt;</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- TOOLKIT DATA -----
+      const techStack = [
+        { name: "HTML5", icon: "🔴" },
+        { name: "CSS3", icon: "🔵" },
+        { name: "JavaScript", icon: "🟡" },
+        { name: "Responsive Design", icon: "📱" },
+        { name: "UI/UX Principles", icon: "🎨" },
+        { name: "Git & GitHub", icon: "📦" }
+      ];
+
+      // ----- PROJECTS DATA -----
+      const projects = [
+        {
+          name: "Calendar App",
+          desc: "A simple, intuitive calendar application for managing events and daily tasks with a clean interface.",
+          live: "#",
+          github: "#"
+        },
+        {
+          name: "Minimalist Portfolio",
+          desc: "A clean and modern portfolio cover page template built with pure HTML and CSS.",
+          live: "#",
+          github: "#"
+        },
+        {
+          name: "Coming Soon",
+          desc: "New projects currently in development. Check back for updates.",
+          live: "#",
+          github: "#"
+        }
+      ];
+
+      // Render tech stack
+      const techContainer = document.getElementById('techStackContainer');
+      if (techContainer) {
+        techContainer.innerHTML = techStack.map(tech => 
+          `<span class="tech-badge">${tech.icon} ${tech.name}</span>`
+        ).join('');
+      }
+
+      // Render projects
+      const projectsContainer = document.getElementById('projectsContainer');
+      if (projectsContainer) {
+        projectsContainer.innerHTML = projects.map(proj => 
+          `<div class="project-card">
+            <div class="project-name">${proj.name}</div>
+            <div class="project-desc">${proj.desc}</div>
+            <div class="project-links">
+              <a href="${proj.live}" target="_blank">🔗 Live Demo</a>
+              <a href="${proj.github}" target="_blank">🐙 GitHub</a>
+            </div>
+          </div>`
+        ).join('');
+      }
+
+      // ----- BUTTON INTERACTIONS -----
+      document.getElementById('projectsBtn')?.addEventListener('click', (e) => {
+        const projectsSection = document.getElementById('projectsContainer');
+        if (projectsSection) {
+          projectsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          e.currentTarget.style.boxShadow = '0 0 45px #ff007f';
+          setTimeout(() => {
+            if (e.currentTarget) e.currentTarget.style.boxShadow = '';
+          }, 300);
+        } else {
+          alert("🚀 Projects section coming soon.");
+        }
+      });
+
+      document.getElementById('cvBtn')?.addEventListener('click', (e) => {
+        alert("📄 CV download triggered.\n(Replace with your actual CV file link)");
+        e.currentTarget.style.backgroundColor = '#ff3388';
+        setTimeout(() => {
+          if (e.currentTarget) e.currentTarget.style.backgroundColor = '';
+        }, 200);
+      });
+
+      // Code snippet button
+      document.getElementById('codeSnippetBtn')?.addEventListener('click', () => {
+        alert('// Clean, semantic code\nconst designer = "Akisha";\nconsole.log(`Crafted by ${designer}`);\n\n// HTML · CSS · JavaScript');
+      });
+
+      // Tech badge click effect
+      document.querySelectorAll('.tech-badge').forEach(badge => {
+        badge.addEventListener('click', function(e) {
+          const techName = this.innerText.trim();
+          const msg = document.createElement('div');
+          msg.innerText = `✨ ${techName} · clean, maintainable code`;
+          msg.style.position = 'fixed';
+          msg.style.bottom = '30px';
+          msg.style.left = '50%';
+          msg.style.transform = 'translateX(-50%)';
+          msg.style.background = 'rgba(255,0,127,0.9)';
+          msg.style.color = 'white';
+          msg.style.padding = '0.7rem 2rem';
+          msg.style.borderRadius = '3rem';
+          msg.style.fontWeight = '600';
+          msg.style.zIndex = '999';
+          msg.style.backdropFilter = 'blur(15px)';
+          msg.style.boxShadow = '0 0 30px #ff007f';
+          msg.style.fontSize = '0.9rem';
+          document.body.appendChild(msg);
+          setTimeout(() => {
+            msg.style.opacity = '0';
+            msg.style.transition = '0.4s';
+            setTimeout(() => msg.remove(), 400);
+          }, 1400);
+        });
+      });
+
+      // Profile photo click: prompt to change
+      document.getElementById('profileContainer')?.addEventListener('click', () => {
+        const newSrc = prompt("Enter image URL for profile photo (or cancel to keep current):");
+        if (newSrc && newSrc.trim() !== '') {
+          const img = document.getElementById('profilePhoto');
+          const fallback = document.getElementById('profileFallback');
+          if (img) {
+            img.src = newSrc.trim();
+            img.style.display = 'block';
+            if (fallback) fallback.style.display = 'none';
+          }
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
